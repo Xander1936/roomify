@@ -1,7 +1,7 @@
 import React, {useCallback, useEffect, useRef, useState} from 'react'
 import {useOutletContext} from "react-router";
 import {CheckCircle2, ImageIcon, UploadIcon} from "lucide-react";
-import {PROGRESS_INCREMENT, REDIRECT_DELAY_MS, PROGRESS_INTERVAL_MS} from "../lib/constants";
+import {PROGRESS_INCREMENT, REDIRECT_DELAY_MS, PROGRESS_INTERVAL_MS} from "@lib/constants";
 
 interface UploadProps {
     onComplete?: (base64Data: string) => void;
@@ -14,7 +14,7 @@ const Upload = ({ onComplete }: UploadProps) => {
     const intervalRef = useRef<NodeJS.Timeout | null>(null);
     const timeoutRef = useRef<NodeJS.Timeout | null>(null);
 
-    const { isSignedIn } = useOutletContext<AuthContext>();
+    const { isSignedIn, signIn } = useOutletContext<AuthContext>();
 
     useEffect(() => {
         return () => {
@@ -30,7 +30,10 @@ const Upload = ({ onComplete }: UploadProps) => {
     }, []);
 
     const processFile = useCallback((file: File) => {
-        if (!isSignedIn) return;
+        if (!isSignedIn) {
+            signIn();
+            return;
+        }
 
         setFile(file);
         setProgress(0);
@@ -66,7 +69,6 @@ const Upload = ({ onComplete }: UploadProps) => {
 
     const handleDragOver = (e: React.DragEvent) => {
         e.preventDefault();
-        if (!isSignedIn) return;
         setIsDragging(true);
     };
 
@@ -78,18 +80,14 @@ const Upload = ({ onComplete }: UploadProps) => {
         e.preventDefault();
         setIsDragging(false);
 
-        if (!isSignedIn) return;
-
         const droppedFile = e.dataTransfer.files[0];
-        const allowedTypes = ['image/jpeg', 'image/png'];
-        if (droppedFile && allowedTypes.includes(droppedFile.type)) {
+        const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
+        if (droppedFile && (allowedTypes.includes(droppedFile.type) || droppedFile.name.match(/\.(jpg|jpeg|png|webp)$/i))) {
             processFile(droppedFile);
         }
     };
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        if (!isSignedIn) return;
-
         const selectedFile = e.target.files?.[0];
         if (selectedFile) {
             processFile(selectedFile);
@@ -109,7 +107,6 @@ const Upload = ({ onComplete }: UploadProps) => {
                         type="file"
                         className="drop-input"
                         accept=".jpg,.jpeg,.png,.webp"
-                        disabled={!isSignedIn}
                         onChange={handleChange}
                     />
 

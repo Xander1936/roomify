@@ -484,6 +484,7 @@
       }
     }
 
+    /* ─── Projects Section ─────────────────────────────────────────── */
     .projects {
       @apply py-24 bg-white relative border-b border-zinc-100;
 
@@ -513,47 +514,75 @@
         .projects-grid {
           @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8;
 
+          /* ── Project Card ── */
           .project-card {
-            @apply relative bg-white rounded-xl overflow-hidden border border-zinc-200 shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col h-full;
+            @apply relative bg-white rounded-2xl overflow-hidden border border-zinc-200 shadow-sm
+            transition-all duration-300 cursor-pointer flex flex-col h-full;
 
+            &:hover {
+              @apply shadow-xl;
+            }
+
+            /* Image area */
             .preview {
-              @apply aspect-4/3 overflow-hidden bg-zinc-100 relative;
+              @apply relative overflow-hidden bg-zinc-100;
+              aspect-ratio: 4 / 3;
 
               img {
-                @apply w-full h-full object-cover group-hover:scale-105 transition-transform duration-700;
+                @apply w-full h-full object-cover transition-transform duration-700;
               }
 
+              /* Community badge */
               .badge {
-                @apply absolute top-3 left-3 bg-white/90 backdrop-blur-md px-2 py-1 rounded-md border border-zinc-200 shadow-sm;
+                @apply absolute top-3 left-3;
 
                 span {
-                  @apply text-[10px] font-bold uppercase tracking-wider text-zinc-800;
+                  @apply inline-block bg-white/90 backdrop-blur-md text-zinc-800
+                  text-[10px] font-bold uppercase tracking-wider
+                  px-2 py-1 rounded-md border border-zinc-200 shadow-sm;
                 }
               }
             }
 
+            &:hover .preview img {
+              @apply scale-105;
+            }
+
+            /* Footer bar */
             .card-body {
-              @apply p-5 flex justify-between items-center bg-white border-t border-zinc-100 grow;
+              @apply flex items-center justify-between
+              px-5 py-4 bg-white border-t border-zinc-100 grow;
 
-              h3 {
-                @apply text-lg font-serif font-bold text-zinc-900 group-hover:text-primary transition-colors;
-              }
+              /* Left: title + meta */
+              .card-info {
+                @apply flex flex-col;
 
-              .meta {
-                @apply flex items-center text-zinc-400 text-xs mt-1 space-x-2;
-
-                span {
-                  @apply font-mono uppercase;
+                h3 {
+                  @apply font-serif text-base font-bold text-black mb-1 transition-colors duration-200;
                 }
 
-                span:last-child {
-                  @apply text-zinc-400 text-[10px] uppercase tracking-wide;
+                .meta {
+                  @apply flex items-center gap-1.5 text-zinc-400 text-[11px]
+                  font-mono uppercase tracking-wide;
                 }
               }
 
+              /* Right: arrow button */
               .arrow {
-                @apply w-10 h-10 rounded-full bg-zinc-50 border border-zinc-200 flex items-center justify-center text-zinc-400 group-hover:bg-primary group-hover:text-white group-hover:border-primary transition-all duration-300;
+                @apply w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0
+                bg-zinc-100 text-zinc-500 border border-zinc-200
+                transition-all duration-200 cursor-pointer;
+
+                &:hover {
+                  background-color: #f97316;
+                  color: #ffffff;
+                  border-color: #f97316;
+                }
               }
+            }
+
+            &:hover .card-body .card-info h3 {
+              color: #f97316;
             }
           }
 
@@ -563,6 +592,7 @@
         }
       }
     }
+    /* ─────────────────────────────────────────────────────────────── */
 
     .partners {
       @apply border-t border-zinc-200 py-12 bg-white;

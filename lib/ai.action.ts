@@ -2,6 +2,7 @@ import puter from "@heyputer/puter.js";
 import {ROOMIFY_RENDER_PROMPT} from "./constants";
 
 export const fetchAsDataUrl = async (url: string): Promise<string> => {
+<<<<<<< HEAD
     const response = await fetch(url);
 
     if (!response.ok) {
@@ -16,6 +17,22 @@ export const fetchAsDataUrl = async (url: string): Promise<string> => {
         reader.onerror = reject;
         reader.readAsDataURL(blob);
     });
+=======
+  const response = await fetch(url);
+
+  if (!response.ok) {
+    throw new Error(`Failed to fetch image: ${response.statusText}`);
+  }
+
+  const blob = await response.blob();
+
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onloadend = () => resolve(reader.result as string);
+    reader.onerror = reject;
+    reader.readAsDataURL(blob);
+  });
+>>>>>>> e2b7baf9c4b73b782a7f9151cfb64e0803fa74ac
 };
 
 export const generate3DView = async ({ sourceImage }: Generate3DViewParams) => {
@@ -41,7 +58,11 @@ export const generate3DView = async ({ sourceImage }: Generate3DViewParams) => {
     if (!rawImageUrl) return { renderedImage: null, renderedPath: undefined };
 
     const renderedImage = rawImageUrl.startsWith('data:')
+<<<<<<< HEAD
         ? rawImageUrl : await fetchAsDataUrl(rawImageUrl);
+=======
+    ? rawImageUrl : await fetchAsDataUrl(rawImageUrl);
+>>>>>>> e2b7baf9c4b73b782a7f9151cfb64e0803fa74ac
 
     return { renderedImage, renderedPath: undefined };
 }

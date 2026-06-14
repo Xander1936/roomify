@@ -40,7 +40,7 @@ const VisualizerId = () => {
 
             if(result.renderedImage) {
                 setCurrentImage(result.renderedImage);
-
+                // Update the project with the new rendered image
                 const updatedItem = {
                     ...item,
                     renderedImage: result.renderedImage,
@@ -76,7 +76,6 @@ const VisualizerId = () => {
             setIsProjectLoading(true);
 
             const fetchedProject = await getProjectById({ id });
-
             if (!isMounted) return;
 
             setProject(fetchedProject);
@@ -160,7 +159,7 @@ const VisualizerId = () => {
                         )}
 
                         {isProcessing && (
-                            <div className="render-overlay">
+                            <div className="render-overla y">
                                 <div className="rendering-card">
                                     <RefreshCcw className="spinner" />
                                     <span className="title">Rendering...</span>
